@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Experience Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <div>
+        <h1>Customer Experience & Analytics</h1>
+        <p>Customer interactions, segmentation and AI insights</p>
+    </div>
+</header>
+
+<main>
+    <section class="cards">
+        <div class="card"><span>Customers</span><strong id="customers">0</strong></div>
+        <div class="card"><span>Interactions</span><strong id="interactions">0</strong></div>
+        <div class="card"><span>Revenue</span><strong id="revenue">₹0</strong></div>
+        <div class="card"><span>Positive Sentiment</span><strong id="sentiment">0%</strong></div>
+    </section>
+
+    <section class="panel">
+        <h2>Add Customer</h2>
+        <form id="customerForm">
+            <input id="name" placeholder="Name" required>
+            <input id="email" type="email" placeholder="Email" required>
+            <input id="age" type="number" placeholder="Age">
+            <input id="city" placeholder="City">
+            <select id="channel">
+                <option>Email</option>
+                <option>WhatsApp</option>
+                <option>Web</option>
+                <option>Mobile</option>
+            </select>
+            <button type="submit">Add Customer</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <h2>Customers</h2>
+            <input id="search" placeholder="Search customers..." oninput="loadCustomers()">
+        </div>
+        <div id="customersTable"></div>
+    </section>
+
+    <section class="panel">
+        <h2>AI Personalized Recommendations</h2>
+        <select id="customerSelect"></select>
+        <button onclick="getRecommendations()">Generate Insights</button>
+        <div id="recommendations"></div>
+    </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
